@@ -47,6 +47,8 @@ services:
       BD_CONTRASENA: hatocontrol-local
       SERVER_SERVLET_SESSION_COOKIE_SECURE: "false"
       URL_FRONTEND: http://localhost:8080
+      # Sin la memoria compartida de Java: evita que el backend se caiga (código 135) en algunos equipos con Docker Desktop
+      JAVA_TOOL_OPTIONS: "-XX:-UsePerfData -Xshare:off"
     depends_on:
       migraciones:
         condition: service_completed_successfully
