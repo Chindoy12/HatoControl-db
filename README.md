@@ -27,6 +27,8 @@ docker-compose.yml  PostgreSQL 17 local para desarrollo
 | `registros_peso` | peso mayor que cero |
 | `registros_leche` | litros mayores que cero; un registro por vaca y día; ligado a un parto |
 
+`V101__duenos.sql` agrega la tabla `duenos` (nombre único por finca, sin importar mayúsculas) y la columna opcional `animales.dueno_id`: un animal sin dueño es del ganadero.
+
 Las reglas que dependen de la fecha de hoy (fechas no futuras, fecha programada no anterior a hoy) las valida el backend. Los pesos y litros usan `double precision`, igual que `double` en la vista lógica.
 
 ## Datos de prueba
